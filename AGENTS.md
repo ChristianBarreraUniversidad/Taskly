@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Application architecture
+
 - Use TanStack file routes for each screen and a root TaskProvider for shared state, so navigation never duplicates task state.
 - Keep task rules in browser-safe pure helpers and access localStorage only in effects or event handlers, so SSR stays safe and persistence can be tested.
 - Persist successful mutations before updating React state and preserve unreadable storage, so failed writes never appear saved and stored data is not silently erased.

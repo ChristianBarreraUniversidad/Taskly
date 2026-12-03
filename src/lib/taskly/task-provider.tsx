@@ -17,13 +17,22 @@ export function TaskProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   useEffect(() => {
-    try { setTasks(parseTasks(localStorage.getItem(STORAGE_KEY))); }
-    catch { setStorageError("No pudimos leer tus tareas guardadas. No se sobrescribirán. Revisa el almacenamiento de este dispositivo y vuelve a abrir Taskly."); }
+    try {
+      setTasks(parseTasks(localStorage.getItem(STORAGE_KEY)));
+    } catch {
+      setStorageError(
+        "No pudimos leer tus tareas guardadas. No se sobrescribirán. Revisa el almacenamiento de este dispositivo y vuelve a abrir Taskly.",
+      );
+    }
     setReady(true);
     const onStorage = (event: StorageEvent) => {
       if (event.key !== STORAGE_KEY && event.key !== null) return;
-      try { setTasks(parseTasks(event.newValue)); setStorageError(null); }
-      catch { setStorageError("No pudimos leer las tareas guardadas en este dispositivo."); }
+      try {
+        setTasks(parseTasks(event.newValue));
+        setStorageError(null);
+      } catch {
+        setStorageError("No pudimos leer las tareas guardadas en este dispositivo.");
+      }
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
@@ -36,15 +45,34 @@ export function TaskProvider({ children }: { children: ReactNode }) {
       setTasks(next);
       return true;
     } catch {
-      toast.error("No se pudo guardar el cambio. Comprueba el espacio y los permisos de almacenamiento.");
+      toast.error(
+        "No se pudo guardar el cambio. Comprueba el espacio y los permisos de almacenamiento.",
+      );
       return false;
     }
   }
   function add(title: string, description: string, category: string) {
-    try { return save([createTask(title, description, category, crypto.randomUUID()), ...tasks]); }
-    catch (error) { toast.error(error instanceof Error ? error.message : "No se pudo crear la tarea."); return false; }
+    try {
+      return save([createTask(title, description, category, crypto.randomUUID()), ...tasks]);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "No se pudo crear la tarea.");
+      return false;
+    }
   }
-  return <TaskContext.Provider value={{ tasks, ready, storageError, add, toggle: (id) => save(toggleTask(tasks, id)), remove: (id) => save(tasks.filter((task) => task.id !== id)) }}>{children}</TaskContext.Provider>;
+  return (
+    <TaskContext.Provider
+      value={{
+        tasks,
+        ready,
+        storageError,
+        add,
+        toggle: (id) => save(toggleTask(tasks, id)),
+        remove: (id) => save(tasks.filter((task) => task.id !== id)),
+      }}
+    >
+      {children}
+    </TaskContext.Provider>
+  );
 }
 
 export function useTasks() {
