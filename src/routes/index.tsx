@@ -29,7 +29,7 @@ function Index() {
           Un nuevo día, nuevas posibilidades
         </div>
         <h1>
-          ¡Hola, <span>Christian!</span>
+          ¡Hola, <span>Francisco!</span>
           <br />
           ¿Qué tenemos para hoy?
         </h1>
@@ -75,9 +75,6 @@ function Index() {
         <div className="progress-caption">
           <span>
             {stats.completed} de {stats.total} tareas completadas
-          </span>
-          <span>
-            {stats.progress === 100 && stats.total > 0 ? "¡Lo lograste!" : "A tu ritmo, sin prisa"}
           </span>
         </div>
       </section>
